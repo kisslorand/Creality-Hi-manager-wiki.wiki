@@ -1,4 +1,149 @@
-Welcome to the Creality Hi manager wiki!
+# Creality Hi Manager – Menu Script
 
-Creality Hi manager is a menu style script that installs mainstream Moonraker and Fluidd into your Creality Hi printer.
-Additionaly in installs or enables/toggles additional features.
+## Overview
+
+**Creality Hi Manager** is a menu-based script for the Creality Hi 3D printer that provides a unified interface to install, configure, and manage printer software and system settings. It is designed for advanced users who want fine-grained control over their printer, including managing dependencies, Moonraker, Fluidd, system logging, telemetry, G-code files, and other advanced settings.
+
+The menu script allows the user to:
+
+- Install essential software and dependencies
+- Configure printer services
+- Enable or disable logging, telemetry, and ADB over network
+- Manage stock Creality G-code files
+- Control startup self-check routines
+- Reboot or exit the menu conveniently
+
+All actions are performed locally on the printer, with clear prompts and safeguards.
+
+---
+
+## Installation
+
+Before using the menu, the required files must be downloaded and transferred to the printer.
+
+1. **Download the manager script to your PC:**
+
+   [getmanager.py](https://drive.google.com/file/d/1CEXKXUyYtw-cLdVjgAh9sZjxWz39E3tZ/view?usp=sharing)
+
+2. **Transfer to the printer via SSH** (preferably to `/mnt/UDISK`):
+
+   ```bash
+   scp getmanager.py root@<printer_ip>:/mnt/UDISK/
+
+3. **Run the Python downloader script on the printer:**  
+
+   ```bash
+   python3 /mnt/UDISK/getmanager.py
+
+4. **Run the menu script:**  
+
+   ```bash
+   sh /mnt/UDISK/menu.sh
+
+## Menu Options
+
+### a) Install dependencies
+Installs essential system components and tools via **Entware** and prepares the root user's home directory. This includes:
+
+- `/opt` directory setup and symlinks  
+- `opkg` package manager installation  
+- Essential packages: `git`, `wget`, `curl`, `jq`, `unzip`  
+- SFTP server support  
+- Profile updates for PATH  
+- Startup scripts for automatic initialization  
+
+The **root home directory** is moved to `/mnt/UDISK/root` to preserve user files across firmware updates.
+
+---
+
+### b) Install Moonraker
+Installs or updates **Moonraker**, the backend server for Klipper. The process includes:
+
+- Installing Python virtual environment  
+- Cloning/updating the Moonraker repository  
+- Installing required Python packages  
+- Copying wrapper scripts to `/mnt/UDISK/bin`  
+- Replacing legacy Moonraker service with updated mainline version  
+- Updating Moonraker configuration and starting the service  
+
+---
+
+### c) Install Fluidd
+Installs **Fluidd**, the web interface for Klipper/Moonraker. Features include:
+
+- Downloading and extracting Fluidd to `/mnt/UDISK/fluidd`  
+- Updating Nginx configuration to serve Fluidd  
+- Registering Fluidd with Moonraker's update manager  
+- Restarting Nginx and Moonraker to apply changes  
+
+---
+
+### d) Add Fluidd access on port 80
+Updates Nginx configuration to allow Fluidd access via **HTTP port 80** in addition to the default port (4408). This is optional for easier network access without specifying a custom port.
+
+---
+
+### e) Replace/restore motor_control.cfg
+Allows replacing the printer's motor control configuration with a **custom version** for advanced tuning. Features:
+
+- Backup of the original motor_control.cfg  
+- Optional restoration of the original configuration  
+- Warning about potential printer behavior changes  
+- Useful for users who want custom axis tuning or calibration  
+
+---
+
+### f) Toggle logging to file
+Enables or disables logging to file located in `/mnt/UDISK/creality/userdata/log/log_config.json`.  
+
+**Note:** Logging is disabled by default in this menu because it can create large log files and potentially wear out the printer’s storage. Advanced users can enable it if detailed logs are needed.
+
+---
+
+### g) Toggle adbd (ADB over network) service
+Enables or disables the **adbd service**. This service allows ADB connections over the network.  
+
+- Enabled by default  
+- Disabling can free MCU resources, as most users do not require ADB access  
+
+---
+
+### h) Toggle Creality telemetry services
+Allows toggling of telemetry services that communicate with Creality Cloud/Creality Print.  
+
+- Enabled by default  
+- Can be disabled to reduce MCU load and background processes  
+- Changes require a printer reboot to take effect  
+
+---
+
+### i) Toggle Stock Creality G-code files
+Manage stock G-code files that ship with the printer:
+
+- Enable/disable syncing stock G-code files to `/mnt/UDISK/printer_data/gcodes`  
+- Comment/uncomment the related Klipper initialization scripts  
+- Restore or delete files as needed  
+- Useful for advanced users who want to manage their own G-code library  
+
+---
+
+### j) Disable startup self-check process
+Disables the printer’s **default hardware and system self-check** performed at power-on or after firmware updates. This includes:
+
+- PID calibration  
+- Bed mesh  
+- Endstop and hardware verification  
+
+**Note:** This is useful for advanced users who already completed these checks or prefer manual calibration. Skipping the self-check can speed up startup but should only be done if the user is confident in printer readiness.
+
+---
+
+### k) Reboot printer
+Immediately reboots the printer.
+
+---
+
+### x) Exit
+Exits the menu without performing any actions.
+
+
