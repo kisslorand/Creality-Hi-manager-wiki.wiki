@@ -94,9 +94,11 @@ Allows replacing the printer's motor control configuration with a **custom versi
 ---
 
 ### f) Toggle logging to file
-Enables or disables logging to file located in `/mnt/UDISK/creality/userdata/log/log_config.json`.  
+Enables or disables logging to file located in `/mnt/UDISK/creality/userdata/log/log_config.json`.
 
-**Note:** Logging is disabled by default in this menu because it can create large log files and potentially wear out the printer’s storage. Advanced users can enable it if detailed logs are needed.
+- Enabled by default 
+- The menu option allows users to **disable logging** if desired  
+- Disabling is recommended for users who want to reduce storage wear or avoid large log files  
 
 ---
 
