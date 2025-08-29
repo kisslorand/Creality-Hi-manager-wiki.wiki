@@ -17,28 +17,27 @@ All actions are performed locally on the printer, with clear prompts and safegua
 
 ---
 
-## Installation
+### Installation
 
-Before using the menu, the required files must be downloaded and transferred to the printer.
-
-1. **Download the manager script to your PC:**
-
-   [getmanager.py](https://drive.google.com/file/d/1CEXKXUyYtw-cLdVjgAh9sZjxWz39E3tZ/view?usp=sharing)
-
-2. **Transfer to the printer via SSH** (preferably to `/mnt/UDISK`):
-
-   ```bash
-   scp getmanager.py root@<printer_ip>:/mnt/UDISK/
-
-3. **Run the Python downloader script on the printer:**  
-
-   ```bash
+1. Download `getmanager.py` from [Google Drive](https://drive.google.com/file/d/1CEXKXUyYtw-cLdVjgAh9sZjxWz39E3tZ/view?usp=sharing) to your PC.
+2. Upload it to the printer, preferably to `/mnt/UDISK`, using SCP or another file transfer method.
+3. Run the script on the printer:
+```bash
    python3 /mnt/UDISK/getmanager.py
+```  
+&emsp;&emsp;This will automatically download all supporting scripts (`menu.sh` and accompanying folders) and set the necessary permissions.
 
-4. **Run the menu script:**  
+---
 
-   ```bash
-   sh /mnt/UDISK/menu.sh
+### Running the Menu Script
+
+After `getmanager.py` finishes type this in you printer:
+```bash
+/mnt/UDISK/menu.sh
+```  
+The script will detect the printer model and exit if it is not a Creality Hi F018.
+
+---
 
 ## Menu Options
 
@@ -97,7 +96,7 @@ Allows replacing the printer's motor control configuration with a **custom versi
 Enables or disables logging to file located in `/mnt/UDISK/creality/userdata/log/log_config.json`.
 
 - Enabled by default 
-- The menu option allows users to **disable logging** if desired  
+- The menu option allows users to **disable or enable logging** - whichever if desired  
 - Disabling is recommended for users who want to reduce storage wear or avoid large log files  
 
 ---
