@@ -19,7 +19,7 @@ All actions are performed locally on the printer, with clear prompts and safegua
 
 ### Installation
 
-1. Download `getmanager.py` from [google Drive](https://drive.google.com/file/d/1CEXKXUyYtw-cLdVjgAh9sZjxWz39E3tZ/view?usp=sharing) to your PC.
+1. Download [`getmanager.py`](https://github.com/kisslorand/Creality-Hi-manager-wiki/releases/download/Creality_Hi/getmanager.py) to your PC.
 2. Upload it to the printer, preferably to `/mnt/UDISK`, using SCP or another file transfer method.
 3. Run the script on the printer:
 ```bash
