@@ -1,4 +1,5 @@
 # Creality Hi Manager – Menu Script
+&emsp;<img width="348" height="263" alt="image" src="https://github.com/user-attachments/assets/8ace23d9-c24e-4b3e-91b3-39d45e95bc0e" />
 
 ## Overview
 
