@@ -34,7 +34,7 @@ All actions are performed locally on the printer, with clear prompts and safegua
 
 After `getmanager.py` finishes type this in you printer:
 ```bash
-/mnt/UDISK/menu.sh
+/mnt/UDISK/hi-manager/menu.sh
 ```  
 The script will detect the printer model and exit if it is not a Creality Hi F018.
 
